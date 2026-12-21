@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator &amp; Sponsor ROI Calculator — KairoFlow Lab</title>
+<meta name="description" content="Price your audience: turn followers, reach, CPM and affiliate conversion into a defensible sponsor rate card and a 12-month creator revenue forecast.">
+<meta property="og:site_name" content="KairoFlow Lab">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23D9FF57'/><path d='M10 7v18M10 16l7-9M10 16l7 9' stroke='%230A0B0D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22.5' cy='9' r='2.2' fill='%230A0B0D'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div class="grain"></div>
+
+<div class="nav-shell">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="KairoFlow Lab — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M10 7v18M10 16l7-9M10 16l7 9" stroke="#0A0B0D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="22.5" cy="9" r="2.2" fill="#0A0B0D"/></svg>
+      <span class="brand-name">KairoFlow</span><span class="brand-tag">Lab</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#showcase">Showcase</a>
+      <a href="services.html">Services</a>
+      <a href="mor-simulator.html">MoR Simulator</a>
+      <a href="saas-architect.html">ARR Architect</a>
+      <a href="creator-roi.html" class="on">Creator ROI</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn js-theme" type="button" aria-label="Switch colour theme">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="services.html#pricing">Book a build <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+</div>
+<div class="mobile-panel">
+  <a href="index.html#showcase">Showcase</a>
+  <a href="services.html">Services</a>
+  <a href="mor-simulator.html">MoR Simulator</a>
+  <a href="saas-architect.html">ARR Architect</a>
+  <a href="creator-roi.html">Creator ROI</a>
+  <a class="btn btn-primary btn-lg btn-block" href="services.html#pricing">Book a build</a>
+</div>
+
+<header class="page-hero">
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+  <div class="wrap">
+    <span class="breadcrumb"><a href="index.html">Home</a><span>/</span>Live tools<span>/</span>Creator ROI</span>
+    <h1 class="display">Know what your audience is <em>worth.</em></h1>
+    <p class="lede">Stop guessing brand-deal numbers. Model ad revenue, sponsors, affiliate and digital products from one audience — and get a rate card you can send today.</p>
+    <div class="page-hero-meta">
+      <span class="viz-pill on">4 platforms</span><span class="viz-pill">Auto rate card</span><span class="viz-pill">12-month build</span><span class="viz-pill">Shareable</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:clamp(56px,7vw,96px)">
+  <div class="studio">
+    <!-- CONTROLS -->
+    <aside class="card panel" aria-label="Creator revenue inputs">
+      <div class="panel-title"><h3>Your audience</h3><span>Live</span></div>
+
+      <div class="ctrl">
+        <div class="ctrl-head"><label>Platform</label></div>
+        <div class="seg-wrap" id="platforms">
+          <button type="button" data-p="youtube" class="on">YouTube</button>
+          <button type="button" data-p="instagram">Instagram</button>
+          <button type="button" data-p="tiktok">TikTok</button>
+          <button type="button" data-p="newsletter">Newsletter</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="followers">Audience size</label><span class="ctrl-val" id="followersVal">48,000</span></div>
+        <input id="followers" type="range" min="1" max="2000" step="1" value="48">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="reach">Reach per post <span id="reachLbl">(views)</span></label><span class="ctrl-val" id="reachVal">32%</span></div>
+        <input id="reach" type="range" min="2" max="90" step="1" value="32">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="cpm">Ad CPM</label><span class="ctrl-val" id="cpmVal">$8.00</span></div>
+        <input id="cpm" type="range" min="1" max="60" step="0.5" value="8">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="adslots">Ad slots per month</label><span class="ctrl-val" id="adslotsVal">4</span></div>
+        <input id="adslots" type="range" min="0" max="16" step="1" value="4">
+      </div>
+
+      <div class="ctrl" style="border-top:1px dashed var(--line);padding-top:18px">
+        <label class="switch" style="margin-bottom:12px"><span>Auto-price sponsors from reach</span><input type="checkbox" id="auto" checked><span class="track"></span></label>
+        <div class="ctrl-head"><label for="sponsor">Sponsor rate per post</label><span class="ctrl-val" id="sponsorVal">$2,307</span></div>
+        <input id="sponsor" type="range" min="50" max="30000" step="50" value="2307">
+        <div class="ctrl-head" style="margin-top:14px"><label for="sponsorposts">Sponsored posts / month</label><span class="ctrl-val" id="sponsorpostsVal">2</span></div>
+        <input id="sponsorposts" type="range" min="0" max="8" step="1" value="2">
+      </div>
+
+      <div class="ctrl" style="border-top:1px dashed var(--line);padding-top:18px">
+        <div class="ctrl-head"><label for="affcvr">Affiliate click → sale</label><span class="ctrl-val" id="affcvrVal">1.2%</span></div>
+        <input id="affcvr" type="range" min="0.1" max="6" step="0.1" value="1.2">
+        <div class="ctrl-head" style="margin-top:14px"><label for="aov">Affiliate AOV</label><span class="ctrl-val" id="aovVal">$65</span></div>
+        <input id="aov" type="range" min="10" max="500" step="5" value="65">
+        <div class="ctrl-head" style="margin-top:14px"><label for="comm">Commission rate</label><span class="ctrl-val" id="commVal">25%</span></div>
+        <input id="comm" type="range" min="2" max="60" step="1" value="25">
+      </div>
+
+      <div class="ctrl" style="border-top:1px dashed var(--line);padding-top:18px">
+        <div class="ctrl-head"><label for="prodprice">Digital product price</label><span class="ctrl-val" id="prodpriceVal">$29</span></div>
+        <input id="prodprice" type="range" min="0" max="299" step="1" value="29">
+        <div class="ctrl-head" style="margin-top:14px"><label for="prodtake">Audience → buyer / month</label><span class="ctrl-val" id="prodtakeVal">0.6%</span></div>
+        <input id="prodtake" type="range" min="0" max="5" step="0.1" value="0.6">
+      </div>
+
+      <div class="ctrl" style="border-top:1px dashed var(--line);padding-top:18px">
+        <div class="ctrl-head"><label for="growth">Audience growth / month</label><span class="ctrl-val" id="growthVal">3%</span></div>
+        <input id="growth" type="range" min="0" max="12" step="0.5" value="3">
+      </div>
+    </aside>
+
+    <!-- OUTPUT -->
+    <div class="viz-col">
+      <div class="kpis">
+        <div class="kpi hl"><small>Monthly revenue</small><b id="kTotal">$0</b><span id="kTotalSub">4 streams combined</span></div>
+        <div class="kpi"><small>Annual run-rate</small><b id="kAnnual">$0</b><span>current audience</span></div>
+        <div class="kpi"><small>Revenue per 1k fans</small><b id="kRpm">$0</b><span>effective RPM / month</span></div>
+        <div class="kpi"><small>Brand deal floor</small><b id="kRate">$0</b><span>per sponsored post</span></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div><h3>12-month revenue build</h3><p>Each stream grows with your audience. Hover the numbers below for the split.</p></div>
+          <div class="legend">
+            <span><i style="background:var(--teal)"></i>Ads</span>
+            <span><i style="background:var(--accent)"></i>Sponsors</span>
+            <span><i style="background:var(--violet)"></i>Affiliate</span>
+            <span><i style="background:var(--coral)"></i>Products</span>
+          </div>
+        </div>
+        <svg id="creatorChart" class="chart-svg" viewBox="0 0 900 320" role="img" aria-label="Stacked bar chart of 12-month creator revenue"></svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-card card">
+          <div class="chart-head" style="margin-bottom:14px">
+            <div><h3>Revenue streams</h3><p>This month, before growth</p></div>
+          </div>
+          <div id="streamBars"></div>
+        </div>
+        <div class="focus-card">
+          <div class="fc-title"><h3 class="h4">Rate card preview</h3><span class="viz-pill on">Send-ready</span></div>
+          <ul class="legend-list" id="rateList"></ul>
+          <p class="ctrl-hint" style="margin-top:14px">Benchmarks: integration ≈ 65% of a dedicated post; story ≈ 18%; newsletter blurb ≈ 55%; raw UGC rights ≈ 40%.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data" id="streamTable">
+          <thead><tr><th>Stream</th><th class="num">Per month</th><th class="num">Per 1k fans</th><th class="num">Share</th><th class="num">12-month total</th><th>Lever to pull</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="codeblock">
+        <div class="codeblock-head"><span>Embed this calculator on your media kit</span><button class="copy-btn" type="button" data-copy="#creatorEmbed">Copy snippet</button></div>
+        <pre id="creatorEmbed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-bottom:0">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Rate-card logic</span><h2 class="h2" style="margin-top:16px">How brands actually <em>price</em> you.</h2></div>
+    </div>
+    <div class="feature-grid">
+      <div class="card feature reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><h4 class="h4">Reach beats follower count</h4><p>Brands buy impressions, not vanity numbers. A 50k channel with 40% reach prices higher than a 500k channel with 2%.</p></div>
+      <div class="card feature reveal" style="--d:80ms"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 7h10M5 12h14M7 17h10"/></svg></div><h4 class="h4">Sell a package, not a post</h4><p>Bundle one dedicated post, two stories and usage rights into a single price. It raises the average deal 2–3× with the same audience.</p></div>
+      <div class="card feature reveal" style="--d:160ms"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg></div><h4 class="h4">Own the audience</h4><p>Affiliate and products are the only streams that don't need a brand's budget. A 1% buyer rate on a $29 product often beats a month of ad revenue.</p></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-bottom:0">
+    <div class="cta-band reveal">
+      <span class="eyebrow">For creators &amp; creator agencies</span>
+      <h2 class="display">Put this calculator on <em>your</em> media kit.</h2>
+      <p class="lede">A live rate-card calculator makes you look like a media company — and filters inbound brand deals to budgets that fit.</p>
+      <div class="hero-cta"><a class="btn btn-primary btn-lg" href="services.html#pricing">Book a 4-day build — $999 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost btn-lg" href="mor-simulator.html">Back: MoR Simulator</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M10 7v18M10 16l7-9M10 16l7 9" stroke="#0A0B0D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="22.5" cy="9" r="2.2" fill="#0A0B0D"/></svg>
+          <span class="brand-name">KairoFlow</span><span class="brand-tag">Lab</span>
+        </a>
+        <p class="small" style="max-width:34ch;margin-top:14px">An independent B2B SaaS studio. We design and engineer websites where the product sells itself.</p>
+      </div>
+      <div><h5>Live tools</h5><ul><li><a href="mor-simulator.html">MoR &amp; Margin Simulator</a></li><li><a href="saas-architect.html">SaaS ARR Architect</a></li><li><a href="creator-roi.html">Creator ROI Calculator</a></li></ul></div>
+      <div><h5>Studio</h5><ul><li><a href="services.html">Services &amp; packages</a></li><li><a href="index.html#process">4-day process</a></li><li><a href="index.html#cases">Case studies</a></li><li><a href="services.html#embed">Embed lab</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:hello@kairoflowlab.com">hello@kairoflowlab.com</a></li><li><a href="services.html#pricing">Start a project</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="footer-word" aria-hidden="true">KairoFlow</div>
+    <div class="footer-bottom"><span>© <span class="js-year">2026</span> KairoFlow Lab. All rights reserved.</span><span class="mono">DESIGNED &amp; BUILT IN THE OPEN · NO TEMPLATES</span></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var P = {
+    youtube:   { label:'views per video', reach:32, cpm:8,  sponsorMult:3.6, color:'var(--accent)' },
+    instagram: { label:'reach per post',  reach:38, cpm:5,  sponsorMult:4.2, color:'var(--violet)' },
+    tiktok:    { label:'views per post',  reach:55, cpm:3,  sponsorMult:3.4, color:'var(--teal)' },
+    newsletter:{ label:'open rate',       reach:45, cpm:26, sponsorMult:2.2, color:'var(--coral)' }
+  };
+  var CUR = 'youtube';
+  var E = {};
+  ['followers','reach','cpm','adslots','auto','sponsor','sponsorposts','affcvr','aov','comm','prodprice','prodtake','growth'].forEach(function(id){ E[id] = document.getElementById(id); });
+
+  function read(){
+    var followers = +E.followers.value * 1000;
+    var reach = +E.reach.value / 100;
+    var views = followers * reach;
+    var mult = P[CUR].sponsorMult;
+    var autoRate = (views / 1000) * (+E.cpm.value) * mult;
+    return {
+      platform: CUR, followers: followers, reach: reach, views: views, cpm: +E.cpm.value,
+      adslots: +E.adslots.value, auto: E.auto.checked,
+      sponsor: E.auto.checked ? autoRate : +E.sponsor.value,
+      sponsorposts: +E.sponsorposts.value,
+      affcvr: +E.affcvr.value / 100, aov: +E.aov.value, comm: +E.comm.value / 100,
+      prodprice: +E.prodprice.value, prodtake: +E.prodtake.value / 100,
+      growth: +E.growth.value / 100
+    };
+  }
+
+  function compute(o){
+    var ad = (o.views / 1000) * o.cpm * o.adslots;
+    var sp = o.sponsor * o.sponsorposts;
+    var af = o.followers * o.affcvr * o.aov * o.comm;
+    var pr = o.followers * o.prodtake * o.prodprice;
+    var total = ad + sp + af + pr;
+    var streams = [
+      { key:'ad', name:'Ad revenue', value:ad, color:'var(--teal)', lever:'Add one placement or raise CPM with a niche audience' },
+      { key:'sp', name:'Sponsorships', value:sp, color:'var(--accent)', lever:'Bundle posts + stories + usage rights to raise rates' },
+      { key:'af', name:'Affiliate', value:af, color:'var(--violet)', lever:'Test a higher-AOV offer with a 30%+ commission' },
+      { key:'pr', name:'Products', value:pr, color:'var(--coral)', lever:'Launch a $29 template or membership for your best fans' }
+    ];
+    var series = [];
+    for (var m=1; m<=12; m++){
+      var f = Math.pow(1 + o.growth, m-1);
+      series.push({ m:m, ad:ad*f, sp:sp*f, af:af*f, pr:pr*f, total: total*f });
+    }
+    return { ad:ad, sp:sp, af:af, pr:pr, total:total, streams:streams, series:series,
+             rpm: o.followers>0 ? total/o.followers*1000 : 0, annual: total*12 };
+  }
+
+  var m0 = function(v){ return KF.fmtMoney(v, 0); };
+
+  function drawChart(m, o){
+    var svg = document.getElementById('creatorChart'); svg.innerHTML = '';
+    var W = 900, H = 320, L = 56, R = 16, T = 16, B = 40, pw = W-L-R, ph = H-T-B;
+    var max = Math.max.apply(null, m.series.map(function(d){ return d.total; })) * 1.1 || 1;
+    for (var i=0;i<=4;i++){
+      var y = T + ph - (i/4)*ph;
+      svg.appendChild(KF.svg('line', { x1:L, x2:W-R, y1:y, y2:y, class:'gridline', 'stroke-dasharray': i===0?'0':'3 5' }));
+      var t = KF.svg('text', { x:L-10, y:y+3, 'text-anchor':'end' });
+      t.textContent = KF.fmtCompact(max*i/4);
+      svg.appendChild(t);
+    }
+    var slot = pw / 12, bw = Math.min(34, slot*0.56);
+    var keys = [['ad','var(--teal)'],['sp','var(--accent)'],['af','var(--violet)'],['pr','var(--coral)']];
+    m.series.forEach(function(d, i){
+      var cx = L + slot*i + slot/2;
+      var x = cx - bw/2;
+      var acc = 0;
+      keys.forEach(function(k){
+        var v = d[k[0]]; if (v <= 0) return;
+        var h = (v/max)*ph;
+        var yy = T + ph - acc - h;
+        svg.appendChild(KF.svg('rect', { x:x, y:yy, width:bw, height:Math.max(h,0.5), rx:3, fill:k[1], opacity: .95 }));
+        acc += h;
+      });
+      if (i % 2 === 0 || i === 11){
+        var tx = KF.svg('text', { x:cx, y:H-14, 'text-anchor':'middle' });
+        tx.textContent = 'M' + d.m;
+        svg.appendChild(tx);
+      }
+      if (i === 11){
+        var lbl = KF.svg('text', { x:cx - bw/2 - 6, y:T + ph - (d.total/max)*ph - 8, 'text-anchor':'end', style:'font-family:var(--font-mono);font-size:11.5px;font-weight:600;fill:var(--text)' });
+        lbl.textContent = KF.fmtCompact(d.total) + '/mo';
+        svg.appendChild(lbl);
+      }
+    });
+  }
+
+  function render(){
+    var o = read();
+    var m = compute(o);
+    var plat = P[o.platform];
+
+    // labels
+    document.getElementById('followersVal').textContent = o.followers >= 1e6 ? (o.followers/1e6).toFixed(2).replace(/\.?0+$/,'') + 'M' : KF.fmtNum(o.followers);
+    document.getElementById('reachVal').textContent = Math.round(o.reach*100) + '%';
+    document.getElementById('reachLbl').textContent = '(' + plat.label + ')';
+    document.getElementById('cpmVal').textContent = '$' + o.cpm.toFixed(2);
+    document.getElementById('adslotsVal').textContent = o.adslots;
+    document.getElementById('sponsorpostsVal').textContent = o.sponsorposts;
+    document.getElementById('affcvrVal').textContent = (o.affcvr*100).toFixed(1) + '%';
+    document.getElementById('aovVal').textContent = '$' + o.aov;
+    document.getElementById('commVal').textContent = Math.round(o.comm*100) + '%';
+    document.getElementById('prodpriceVal').textContent = '$' + o.prodprice;
+    document.getElementById('prodtakeVal').textContent = (o.prodtake*100).toFixed(1) + '%';
+    document.getElementById('growthVal').textContent = (o.growth*100).toFixed(1).replace(/\.0$/,'') + '%';
+
+    var sp = document.getElementById('sponsor');
+    if (o.auto){
+      sp.value = Math.min(+sp.max, Math.max(+sp.min, Math.round(m.sp / Math.max(o.sponsorposts,1) / 50) * 50 || 0));
+      sp.disabled = true; sp.style.opacity = '.45';
+      window.KF_paintRanges && window.KF_paintRanges();
+    } else { sp.disabled = false; sp.style.opacity = '1'; }
+    document.getElementById('sponsorVal').textContent = m0(o.sponsor);
+
+    KF.tween(document.getElementById('kTotal'), m.total, m0);
+    KF.tween(document.getElementById('kAnnual'), m.annual, m0);
+    KF.tween(document.getElementById('kRpm'), m.rpm, function(v){ return '$' + v.toFixed(2); });
+    KF.tween(document.getElementById('kRate'), o.sponsor, m0);
+    document.getElementById('kTotalSub').textContent = KF.fmtCompact(o.views) + ' views/mo · ' + o.adslots + ' ad slots · ' + o.sponsorposts + ' sponsors';
+
+    drawChart(m, o);
+
+    // streams bars
+    var sb = document.getElementById('streamBars'); sb.innerHTML = '';
+    m.streams.forEach(function(s){
+      var share = m.total > 0 ? s.value/m.total : 0;
+      var row = document.createElement('div'); row.className = 'bar-row';
+      row.innerHTML = '<div class="nm"><i style="background:'+s.color+'"></i>'+s.name+'</div>' +
+        '<div class="track"><div class="fill" style="width:'+(share*100).toFixed(1)+'%;background:linear-gradient(90deg,'+s.color+',color-mix(in srgb,'+s.color+' 40%,transparent))"></div></div>' +
+        '<div class="num">'+m0(s.value)+'<small>'+(share*100).toFixed(1)+'%</small></div>';
+      sb.appendChild(row);
+    });
+    var note = document.createElement('p'); note.className = 'ctrl-hint'; note.style.marginTop = '12px';
+    note.textContent = 'Effective RPM: $' + m.rpm.toFixed(2) + ' per 1,000 fans per month. Median creator with a diversified mix sits near $1.50–$4.00.';
+    sb.appendChild(note);
+
+    // rate card
+    var rl = document.getElementById('rateList'); rl.innerHTML = '';
+    [['Dedicated video / post', o.sponsor], ['Integration segment', o.sponsor*0.65], ['Newsletter blurb', o.sponsor*0.55], ['Story set (3 frames)', o.sponsor*0.18], ['UGC only (no posting)', o.sponsor*0.40]].forEach(function(r){
+      var li = document.createElement('li');
+      li.innerHTML = '<span>'+r[0]+'</span><b>' + m0(r[1]) + '</b>';
+      rl.appendChild(li);
+    });
+
+    // table
+    var tbody = document.querySelector('#streamTable tbody'); tbody.innerHTML = '';
+    var total12 = m.series.reduce(function(a,d){ return a + d.total; }, 0);
+    m.streams.forEach(function(s){
+      var tr = document.createElement('tr');
+      if (s.value === Math.max.apply(null, m.streams.map(function(x){ return x.value; }))) tr.className = 'hl';
+      var per1k = o.followers>0 ? s.value/o.followers*1000 : 0;
+      var share = m.total>0 ? s.value/m.total : 0;
+      var s12 = total12 * share;
+      tr.innerHTML = '<td><b>'+s.name+'</b></td><td class="num">'+m0(s.value)+'</td><td class="num">$'+per1k.toFixed(2)+'</td><td class="num">'+(share*100).toFixed(1)+'%</td><td class="num">'+m0(s12)+'</td><td class="muted">'+s.lever+'</td>';
+      tbody.appendChild(tr);
+    });
+
+    // embed
+    var code =
+'<!-- KairoFlow Lab · Creator ROI Calculator -->\n' +
+'<div data-kairoflow="creator-roi"\n' +
+'     data-platform="' + o.platform + '" data-followers="' + o.followers + '" data-reach="' + Math.round(o.reach*100) + '"\n' +
+'     data-cpm="' + o.cpm + '" data-sponsor="' + Math.round(o.sponsor) + '" data-theme="auto"></div>\n' +
+'<script src="https://embed.kairoflowlab.com/v1.js" data-kairoflow-init defer><\/script>';
+    document.getElementById('creatorEmbed').textContent = code;
+  }
+
+  Object.keys(E).forEach(function(k){ E[k].addEventListener('input', render); E[k].addEventListener('change', render); });
+  document.querySelectorAll('#platforms button').forEach(function(b){
+    b.addEventListener('click', function(){
+      CUR = b.getAttribute('data-p');
+      document.querySelectorAll('#platforms button').forEach(function(x){ x.classList.toggle('on', x===b); });
+      E.reach.value = P[CUR].reach;
+      E.cpm.value = P[CUR].cpm;
+      window.KF_paintRanges && window.KF_paintRanges();
+      render();
+    });
+  });
+  window.addEventListener('kf:theme', function(){ setTimeout(render, 30); });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoR &amp; Payment Margin Simulator — KairoFlow Lab</title>
+<meta name="description" content="Compare what you actually keep selling digital products in 2026: Stripe, Stripe Managed Payments, Polar, Paddle, Lemon Squeezy and Gumroad. Live fees, VAT, FX, refunds and net take-home.">
+<meta property="og:site_name" content="KairoFlow Lab">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23D9FF57'/><path d='M10 7v18M10 16l7-9M10 16l7 9' stroke='%230A0B0D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='22.5' cy='9' r='2.2' fill='%230A0B0D'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div class="grain"></div>
+
+<div class="nav-shell">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="KairoFlow Lab — home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M10 7v18M10 16l7-9M10 16l7 9" stroke="#0A0B0D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="22.5" cy="9" r="2.2" fill="#0A0B0D"/></svg>
+      <span class="brand-name">KairoFlow</span><span class="brand-tag">Lab</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#showcase">Showcase</a>
+      <a href="services.html">Services</a>
+      <a href="mor-simulator.html" class="on">MoR Simulator</a>
+      <a href="saas-architect.html">ARR Architect</a>
+      <a href="creator-roi.html">Creator ROI</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn js-theme" type="button" aria-label="Switch colour theme">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="services.html#pricing">Book a build <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+</div>
+<div class="mobile-panel">
+  <a href="index.html#showcase">Showcase</a>
+  <a href="services.html">Services</a>
+  <a href="mor-simulator.html">MoR Simulator</a>
+  <a href="saas-architect.html">ARR Architect</a>
+  <a href="creator-roi.html">Creator ROI</a>
+  <a class="btn btn-primary btn-lg btn-block" href="services.html#pricing">Book a build</a>
+</div>
+
+<header class="page-hero">
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+  <div class="wrap">
+    <span class="breadcrumb"><a href="index.html">Home</a><span>/</span>Live tools<span>/</span>MoR Simulator</span>
+    <h1 class="display">What do you <em>actually</em> keep?</h1>
+    <p class="lede">Six payment stacks, one honest number. Move the sliders to see fees, VAT, FX and refunds bite in real time — then copy the embed onto your own site.</p>
+    <div class="page-hero-meta">
+      <span class="viz-pill on">Live math</span><span class="viz-pill">2026 published rates</span><span class="viz-pill">No sign-up</span><span class="viz-pill">1-line embed</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:clamp(56px,7vw,96px)">
+  <div class="studio">
+    <!-- CONTROLS -->
+    <aside class="card panel" aria-label="Simulator controls">
+      <div class="panel-title"><h3>Deal inputs</h3><span>Live</span></div>
+
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="price">Ticket price</label><span class="ctrl-val" id="priceVal">$49</span></div>
+        <input id="price" type="range" min="5" max="499" step="1" value="49">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="units">Sales per month</label><span class="ctrl-val" id="unitsVal">120</span></div>
+        <input id="units" type="range" min="10" max="3000" step="10" value="120">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="vat">VAT / GST rate</label><span class="ctrl-val" id="vatVal">20%</span></div>
+        <input id="vat" type="range" min="0" max="27" step="1" value="20">
+        <p class="ctrl-hint">MoR platforms show a tax-inclusive price to the buyer and remit the tax themselves.</p>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><label for="refund">Refund rate</label><span class="ctrl-val" id="refundVal">3%</span></div>
+        <input id="refund" type="range" min="0" max="20" step="0.5" value="3">
+      </div>
+      <div class="ctrl" style="display:grid;gap:14px">
+        <label class="switch"><span>International cards (+1.5%)</span><input type="checkbox" id="intl" checked><span class="track"></span></label>
+        <label class="switch"><span>Subscription billing</span><input type="checkbox" id="sub"><span class="track"></span></label>
+        <label class="switch"><span>Payout to non-US bank (+1% FX)</span><input type="checkbox" id="fx" checked><span class="track"></span></label>
+      </div>
+      <div class="ctrl" style="margin-top:20px">
+        <p class="ctrl-hint" style="margin:0">Rates are published list prices for 2026 and exclude custom enterprise deals. Stripe direct leaves VAT registration and filing to you.</p>
+      </div>
+    </aside>
+
+    <!-- OUTPUT -->
+    <div class="viz-col">
+      <div class="kpis">
+        <div class="kpi hl"><small>Best take-home</small><b id="kBest">Polar</b><span id="kBestSub">Merchant of Record · zero tax admin</span></div>
+        <div class="kpi"><small>Net per sale</small><b id="kNet">$46.05</b><span id="kNetSub">after fees, VAT, FX &amp; refunds</span></div>
+        <div class="kpi"><small>Net margin</small><b id="kMargin">47.0%</b><span>of gross ticket price</span></div>
+        <div class="kpi"><small>Monthly take-home</small><b id="kMonthly">$5,526</b><span id="kMonthlySub">120 sales / month</span></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div><h3>Monthly take-home by platform</h3><p>After platform fees, VAT handling, FX and refund drag. Click a row to inspect its fee breakdown.</p></div>
+          <div class="legend"><span><i style="background:var(--accent)"></i>Merchant of Record</span><span><i style="background:var(--sky)"></i>Direct / own tax</span></div>
+        </div>
+        <svg id="morChart" class="chart-svg" viewBox="0 0 900 280" role="img" aria-label="Bar chart of monthly take-home by payment platform"></svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="focus-card">
+          <div class="fc-title"><h3 class="h4" id="focusName">Polar · Starter</h3><span class="viz-pill" id="focusType">Merchant of Record</span></div>
+          <div class="mono" style="font-size:2rem;font-weight:600;letter-spacing:-.05em;line-height:1" id="focusNet">$46.05 <span style="font-family:var(--font-sans);font-size:.32em;color:var(--muted);letter-spacing:0;font-weight:500">kept per sale</span></div>
+          <div class="stacked-bar" id="focusBar" aria-hidden="true"></div>
+          <ul class="legend-list" id="focusLegend"></ul>
+          <div class="focus-foot" id="focusFoot" style="display:flex;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.78rem;color:var(--muted)"></div>
+        </div>
+
+        <div class="chart-card card" style="padding:22px">
+          <div class="chart-head" style="margin-bottom:8px">
+            <div><h3>Where each $100 goes</h3><p id="donutSub">On a $49 ticket with 20% VAT</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+            <svg id="morDonut" viewBox="0 0 180 180" style="width:170px;height:170px;flex-shrink:0" role="img" aria-label="Fee composition donut chart"></svg>
+            <div style="flex:1;min-width:160px">
+              <ul class="legend-list" id="donutLegend"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data" id="morTable">
+          <thead><tr><th>Platform</th><th>Model</th><th>Published fee</th><th class="num">Net / sale</th><th class="num">Fee %</th><th class="num">Monthly</th><th class="num">Margin</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="codeblock">
+        <div class="codeblock-head"><span>Embed this simulator · auto-filled with your inputs</span><button class="copy-btn" type="button" data-copy="#morEmbed">Copy snippet</button></div>
+        <pre id="morEmbed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLAINER -->
+  <section class="section" style="padding-bottom:0">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Method</span><h2 class="h2" style="margin-top:16px">How the <em>math</em> works.</h2></div>
+    </div>
+    <div class="feature-grid">
+      <div class="card feature reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg></div><h4 class="h4">Tax-inclusive fee base</h4><p>Merchant-of-Record platforms charge their percentage on the tax-inclusive total the buyer pays — so the effective fee is higher than the headline rate suggests.</p></div>
+      <div class="card feature reveal" style="--d:80ms"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.5-2.5.6-2.5 1.6 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></div><h4 class="h4">FX &amp; payout fees</h4><p>Payouts to a non-US bank lose roughly 1% on conversion. Some marketplaces add their own FX spread on top — we apply a flat 1% where selected.</p></div>
+      <div class="card feature reveal" style="--d:160ms"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h8"/><circle cx="18" cy="17" r="2.5"/></svg></div><h4 class="h4">Refunds keep the fee</h4><p>On most platforms the processing fee is not returned when you refund a buyer. At a 3% refund rate, that quietly shaves another ~0.1–0.3% off every sale.</p></div>
+    </div>
+    <div class="callout mt-24 reveal"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 5.5v3.2M8 11h.01"/></svg><span><b>Rule of thumb:</b> under ~$50k/yr, an MoR at 5% + $0.50 usually beats doing global VAT yourself. Above that, the 1–2% gap vs Stripe direct starts paying for a tax tool and an accountant.</span></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-bottom:0">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Want this on your site?</span>
+      <h2 class="display">Ship this simulator <em>under your brand.</em></h2>
+      <p class="lede">Configured with your pricing, your palette and your checkout — live in four days as part of the $999 Growth build.</p>
+      <div class="hero-cta"><a class="btn btn-primary btn-lg" href="services.html#pricing">Book a 4-day build — $999 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost btn-lg" href="saas-architect.html">Next: ARR Architect</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:16px">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M10 7v18M10 16l7-9M10 16l7 9" stroke="#0A0B0D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="22.5" cy="9" r="2.2" fill="#0A0B0D"/></svg>
+          <span class="brand-name">KairoFlow</span><span class="brand-tag">Lab</span>
+        </a>
+        <p class="small" style="max-width:34ch;margin-top:14px">An independent B2B SaaS studio. We design and engineer websites where the product sells itself.</p>
+      </div>
+      <div><h5>Live tools</h5><ul><li><a href="mor-simulator.html">MoR &amp; Margin Simulator</a></li><li><a href="saas-architect.html">SaaS ARR Architect</a></li><li><a href="creator-roi.html">Creator ROI Calculator</a></li></ul></div>
+      <div><h5>Studio</h5><ul><li><a href="services.html">Services &amp; packages</a></li><li><a href="index.html#process">4-day process</a></li><li><a href="index.html#cases">Case studies</a></li><li><a href="services.html#embed">Embed lab</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:hello@kairoflowlab.com">hello@kairoflowlab.com</a></li><li><a href="services.html#pricing">Start a project</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="footer-word" aria-hidden="true">KairoFlow</div>
+    <div class="footer-bottom"><span>© <span class="js-year">2026</span> KairoFlow Lab. All rights reserved.</span><span class="mono">DESIGNED &amp; BUILT IN THE OPEN · NO TEMPLATES</span></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var PLATFORMS = [
+    { id:'polar',   name:'Polar · Starter',      mor:true,  color:'#D9FF57', fee:'5% + $0.50 · 1.5% intl',   calc:function(t,c){ return {platform:t*0.05+0.50, intl:c.intl?t*0.015:0, monthly:0}; } },
+    { id:'paddle',  name:'Paddle',               mor:true,  color:'#6BB8FF', fee:'5% + $0.50',               calc:function(t,c){ return {platform:t*0.05+0.50, intl:0, monthly:0}; } },
+    { id:'lemon',   name:'Lemon Squeezy',        mor:true,  color:'#59E3C5', fee:'5% + $0.50 · 1.5% intl',   calc:function(t,c){ return {platform:t*0.05+0.50+(c.sub?t*0.005:0), intl:c.intl?t*0.015:0, monthly:0}; } },
+    { id:'gumroad', name:'Gumroad · direct',     mor:true,  color:'#FF8362', fee:'10% + $0.50',              calc:function(t,c){ return {platform:t*0.10+0.50, intl:0, monthly:0}; } },
+    { id:'smp',     name:'Stripe Managed',       mor:true,  color:'#9C8CFF', fee:'2.9% + $0.30 + 3.5% MoR',  calc:function(t,c){ return {platform:t*0.029+0.30+t*0.035+(c.sub?t*0.007:0), intl:c.intl?t*0.015:0, monthly:0}; } },
+    { id:'stripe',  name:'Stripe direct (own tax)', mor:false, color:'#8A8F98', fee:'2.9% + $0.30 · you file tax', calc:function(t,c){ return {platform:t*0.029+0.30+(c.sub?t*0.007:0), intl:c.intl?t*0.015:0, monthly:0}; } }
+  ];
+  var FOCUS = 'polar';
+
+  var els = {
+    price: document.getElementById('price'), units: document.getElementById('units'),
+    vat: document.getElementById('vat'), refund: document.getElementById('refund'),
+    intl: document.getElementById('intl'), sub: document.getElementById('sub'), fx: document.getElementById('fx')
+  };
+  var money0 = function(v){ return KF.fmtMoney(v, 0); };
+  var money2 = function(v){ return KF.fmtMoney(v, 2); };
+
+  function read(){
+    return { price:+els.price.value, units:+els.units.value, vat:+els.vat.value/100, refund:+els.refund.value/100,
+             intl:els.intl.checked, sub:els.sub.checked, fx:els.fx.checked };
+  }
+
+  function compute(o){
+    var total = o.price * (1 + o.vat), tax = total - o.price;
+    var res = PLATFORMS.map(function(p){
+      var f = p.calc(total, {intl:o.intl, sub:o.sub});
+      var netBefore = p.mor ? (price_minus(total, tax, f.platform + f.intl)) : (o.price - f.platform - f.intl);
+      var fxFee = o.fx ? Math.max(netBefore, 0) * 0.01 : 0;
+      var feesOnly = f.platform + f.intl + fxFee;
+      var netPer = netBefore - fxFee;
+      var effectivePer = netPer - o.refund * feesOnly;
+      var monthly = effectivePer * o.units;
+      return { id:p.id, name:p.name, mor:p.mor, color:p.color, fee:p.fee,
+               platformFee:f.platform, intl:f.intl, fx:fxFee, tax: p.mor ? tax : 0,
+               fees:feesOnly, netPer:netPer, eff:effectivePer, monthly:monthly,
+               share: o.price>0 ? effectivePer / o.price : 0,
+               feePct: o.price>0 ? (o.price - effectivePer) / o.price : 0 };
+    }).sort(function(a,b){ return b.monthly - a.monthly; });
+    return res;
+  }
+  function price_minus(total, tax, fees){ return total - tax - fees; }
+
+  function drawBars(res, o){
+    var svg = document.getElementById('morChart');
+    var W = 900, rowH = 42, top = 14, labelW = 178, chartX = 196, chartW = 560, valW = 110;
+    svg.innerHTML = '';
+    var max = Math.max.apply(null, res.map(function(r){ return Math.max(r.monthly, 1); }));
+    res.forEach(function(r, i){
+      var y = top + i*rowH;
+      var w = Math.max(4, r.monthly / max * chartW);
+      var isBest = i === 0, isFocus = r.id === FOCUS;
+      var g = KF.svg('g', { style:'cursor:pointer', 'data-id':r.id });
+      // row hit area
+      g.appendChild(KF.svg('rect', { x:0, y:y-4, width:W, height:rowH-6, rx:8, fill: isFocus ? 'rgba(255,255,255,.045)' : 'transparent' }));
+      // label
+      var lab = KF.svg('text', { x:10, y:y+20, style:'font-family:var(--font-sans);font-size:13px;font-weight:'+(isBest||isFocus?'600':'500')+';fill:'+(isFocus||isBest?'var(--text)':'var(--muted)') });
+      lab.textContent = r.name;
+      g.appendChild(lab);
+      // track
+      g.appendChild(KF.svg('rect', { x:chartX, y:y+8, width:chartW, height:14, rx:7, fill:'var(--surface-2)' }));
+      // bar
+      var gradId = 'bg-' + r.id;
+      var defs = KF.svg('linearGradient', { id:gradId, x1:'0', x2:'1', y1:'0', y2:'0' });
+      defs.appendChild(KF.svg('stop', { offset:'0', 'stop-color': r.mor ? 'var(--accent)' : 'var(--sky)', 'stop-opacity':'1' }));
+      defs.appendChild(KF.svg('stop', { offset:'1', 'stop-color': r.mor ? 'var(--teal)' : 'var(--sky)', 'stop-opacity':'.55' }));
+      g.appendChild(defs);
+      g.appendChild(KF.svg('rect', { x:chartX, y:y+8, width:w, height:14, rx:7, fill:'url(#'+gradId+')' }));
+      // value
+      var v = KF.svg('text', { x: chartX + chartW + 14, y:y+20, style:'font-family:var(--font-mono);font-size:12.5px;font-weight:600;fill:var(--text)' });
+      v.textContent = KF.fmtCompact(r.monthly) + (i===0 ? '  ★' : '');
+      g.appendChild(v);
+      // small caption under label
+      var cap = KF.svg('text', { x:10, y:y+34, style:'font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;fill:var(--faint);text-transform:uppercase' });
+      cap.textContent = r.mor ? 'MERCHANT OF RECORD' : 'DIRECT · YOU FILE TAX';
+      g.appendChild(cap);
+      g.addEventListener('click', function(){ FOCUS = r.id; render(); });
+      svg.appendChild(g);
+    });
+  }
+
+  function drawDonut(r, o){
+    var svg = document.getElementById('morDonut');
+    svg.innerHTML = '';
+    var parts = [
+      { label:'Net to you', value: Math.max(r.eff, 0), color:'var(--accent)' },
+      { label:'Platform fee', value: r.platformFee, color:'var(--violet)' },
+      { label:'Intl. card fee', value: r.intl, color:'var(--sky)' },
+      { label:'Payout FX', value: r.fx, color:'var(--teal)' },
+      { label: r.mor ? 'VAT remitted by them' : 'VAT you must remit', value: r.tax, color:'var(--line-2)' },
+      { label:'Refund drag', value: Math.max(o.price - r.eff - r.platformFee - r.intl - r.fx - (r.mor?0:0), 0) - (r.mor?0: r.tax), color:'var(--coral)' }
+    ];
+    // ensure the refund slice is computed cleanly from price - all other parts (excluding tax which sits on top for MoR)
+    var taxPart = r.tax;
+    var used = Math.max(r.eff,0) + r.platformFee + r.intl + r.fx + taxPart;
+    var refundPart = Math.max(o.price + (r.mor ? taxPart : 0) - used, 0);
+    parts = [
+      { label:'Net to you', value: Math.max(r.eff, 0), color:'var(--accent)' },
+      { label:'Platform fee', value: r.platformFee, color:'var(--violet)' },
+      { label:'Intl. card fee', value: r.intl, color:'var(--sky)' },
+      { label:'Payout FX', value: r.fx, color:'var(--teal)' },
+      { label: r.mor ? 'VAT remitted by MoR' : 'VAT you remit yourself', value: taxPart, color:'var(--line-2)' },
+      { label:'Refund drag', value: refundPart, color:'var(--coral)' }
+    ];
+    var denom = Math.max(o.price + taxPart, 1);
+    var R = 64, C = 2 * Math.PI * R, acc = 0;
+    svg.appendChild(KF.svg('circle', { cx:90, cy:90, r:R, fill:'none', stroke:'var(--surface-2)', 'stroke-width':22 }));
+    parts.forEach(function(p){
+      if (p.value <= 0.0001) return;
+      var frac = p.value / denom;
+      var len = frac * C;
+      var c = KF.svg('circle', { cx:90, cy:90, r:R, fill:'none', stroke:p.color, 'stroke-width':22,
+        'stroke-dasharray': Math.max(len - 1.2, 0.5) + ' ' + (C - Math.max(len - 1.2, 0.5)),
+        'stroke-dashoffset': -acc * C, transform:'rotate(-90 90 90)', style:'transition:stroke-dasharray .5s var(--ease), stroke-dashoffset .5s var(--ease)' });
+      svg.appendChild(c);
+      acc += frac;
+    });
+    svg.appendChild(KF.svg('circle', { cx:90, cy:90, r:R-20, fill:'none', stroke:'var(--line)', 'stroke-width':1 }));
+    var t1 = KF.svg('text', { x:90, y:86, 'text-anchor':'middle', style:'font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;fill:var(--faint)' });
+    t1.textContent = 'OF $' + o.price.toFixed(0);
+    svg.appendChild(t1);
+    var t2 = KF.svg('text', { x:90, y:104, 'text-anchor':'middle', style:'font-family:var(--font-sans);font-size:17px;font-weight:600;letter-spacing:-.04em;fill:var(--text)' });
+    t2.textContent = r.share > 0 ? (r.share*100).toFixed(1) + '%' : '0%';
+    svg.appendChild(t2);
+    var t3 = KF.svg('text', { x:90, y:117, 'text-anchor':'middle', style:'font-family:var(--font-sans);font-size:8.5px;fill:var(--muted)' });
+    t3.textContent = 'kept';
+    svg.appendChild(t3);
+
+    var lg = document.getElementById('donutLegend');
+    lg.innerHTML = '';
+    parts.forEach(function(p){
+      var li = document.createElement('li');
+      li.innerHTML = '<span><i style="background:'+p.color+'"></i>'+p.label+'</span><b>'+money2(p.value)+'</b>';
+      lg.appendChild(li);
+    });
+    document.getElementById('donutSub').textContent = 'On a $' + o.price + ' ticket with ' + Math.round(o.vat*100) + '% VAT · ' + r.name;
+  }
+
+  function render(){
+    var o = read();
+    var res = compute(o);
+    var best = res[0];
+    var focus = res.filter(function(r){ return r.id === FOCUS; })[0] || best;
+    if (focus.id !== FOCUS) FOCUS = focus.id;
+
+    document.getElementById('priceVal').textContent = '$' + o.price;
+    document.getElementById('unitsVal').textContent = KF.fmtNum(o.units);
+    document.getElementById('vatVal').textContent = Math.round(o.vat*100) + '%';
+    document.getElementById('refundVal').textContent = (o.refund*100).toFixed(1).replace(/\.0$/,'') + '%';
+
+    KF.tween(document.getElementById('kNet'), best.eff, money2);
+    KF.tween(document.getElementById('kMargin'), best.share, function(v){ return (v*100).toFixed(1)+'%'; });
+    KF.tween(document.getElementById('kMonthly'), best.monthly, money0);
+    var SHORT = {polar:'Polar', paddle:'Paddle', lemon:'Lemon Squeezy', gumroad:'Gumroad', smp:'Stripe Managed', stripe:'Stripe direct'};
+    document.getElementById('kBest').textContent = SHORT[best.id] || best.name;
+    document.getElementById('kBestSub').textContent = best.mor ? 'Merchant of Record · zero tax admin' : 'Direct · you remit VAT';
+    document.getElementById('kNetSub').textContent = 'after fees, VAT, FX & refunds on $' + o.price;
+    document.getElementById('kMonthlySub').textContent = KF.fmtNum(o.units) + ' sales / month';
+
+    drawBars(res, o);
+
+    // focus card
+    document.getElementById('focusName').textContent = focus.name;
+    document.getElementById('focusType').textContent = focus.mor ? 'Merchant of Record' : 'Direct · own tax';
+    document.getElementById('focusType').className = 'viz-pill' + (focus.mor ? ' on' : '');
+    var fNet = document.getElementById('focusNet');
+    fNet.innerHTML = money2(focus.eff) + ' <span style="font-family:var(--font-sans);font-size:.32em;color:var(--muted);letter-spacing:0;font-weight:500">kept per sale</span>';
+    // stacked bar of the ticket price
+    var segs = [
+      { c:'var(--accent)', v: Math.max(focus.eff,0) },
+      { c:'var(--violet)', v: focus.platformFee },
+      { c:'var(--sky)', v: focus.intl },
+      { c:'var(--teal)', v: focus.fx },
+      { c:'var(--coral)', v: Math.max(o.price + (focus.mor?focus.tax:0) - (Math.max(focus.eff,0)+focus.platformFee+focus.intl+focus.fx+focus.tax), 0) },
+      { c:'var(--line)', v: focus.tax }
+    ];
+    var sum = segs.reduce(function(a,b){ return a + b.v; }, 0) || 1;
+    var bar = document.getElementById('focusBar'); bar.innerHTML = '';
+    segs.forEach(function(s){ if (s.v <= 0.0001) return; var i = document.createElement('i'); i.style.width = (s.v/sum*100)+'%'; i.style.background = s.c; bar.appendChild(i); });
+    var lg = document.getElementById('focusLegend'); lg.innerHTML = '';
+    var rows = [
+      ['Net kept', focus.eff, 'var(--accent)'],
+      ['Platform fee', focus.platformFee, 'var(--violet)'],
+      ['Intl. card surcharge', focus.intl, 'var(--sky)'],
+      ['Payout FX (1%)', focus.fx, 'var(--teal)'],
+      [focus.mor ? 'VAT remitted by platform' : 'VAT you remit yourself', focus.tax, 'var(--line-2)'],
+      ['Refund drag', Math.max(o.price + (focus.mor?focus.tax:0) - (Math.max(focus.eff,0)+focus.platformFee+focus.intl+focus.fx+focus.tax), 0), 'var(--coral)']
+    ];
+    rows.forEach(function(r){
+      if (r[1] <= 0.0001 && r[0].indexOf('Net') !== 0) return;
+      var li = document.createElement('li');
+      li.innerHTML = '<span><i style="background:'+r[2]+'"></i>'+r[0]+'</span><b>'+money2(r[1])+'</b>';
+      lg.appendChild(li);
+    });
+
+    var gap = best.monthly - focus.monthly;
+    document.getElementById('focusFoot').innerHTML =
+      '<span>Monthly take-home <b style="color:var(--text);font-family:var(--font-mono)">' + KF.fmtMoney(focus.monthly, 0) + '</b></span>' +
+      '<span>' + (focus.id === best.id ? '<b style="color:var(--accent-strong)">Best in class</b>' : KF.fmtMoney(gap,0) + ' behind ' + (SHORT[best.id]||best.name)) + '</span>';
+
+    drawDonut(focus, o);
+
+    // table
+    var tb = document.querySelector('#morTable tbody');
+    tb.innerHTML = '';
+    res.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      if (r.id === FOCUS) tr.className = 'hl';
+      tr.innerHTML = '<td><b>'+r.name+'</b></td>' +
+        '<td><span class="tag '+(r.mor?'mor':'own')+'">'+(r.mor?'MoR':'Direct')+'</span></td>' +
+        '<td class="muted">'+r.fee+'</td>' +
+        '<td class="num">'+money2(r.netPer)+'</td>' +
+        '<td class="num">'+(r.feePct*100).toFixed(1)+'%</td>' +
+        '<td class="num">'+money0(r.monthly)+'</td>' +
+        '<td class="num">'+(r.share*100).toFixed(1)+'%</td>';
+      tr.style.cursor = 'pointer';
+      tr.addEventListener('click', function(){ FOCUS = r.id; render(); });
+      tb.appendChild(tr);
+    });
+
+    // embed code
+    var code =
+'<!-- KairoFlow Lab · MoR Margin Simulator -->\n' +
+'<div data-kairoflow="mor-simulator"\n' +
+'     data-price="' + o.price + '" data-units="' + o.units + '" data-vat="' + Math.round(o.vat*100) + '"\n' +
+'     data-intl="' + (o.intl?1:0) + '" data-sub="' + (o.sub?1:0) + '" data-fx="' + (o.fx?1:0) + '"\n' +
+'     data-theme="auto"></div>\n' +
+'<script src="https://embed.kairoflowlab.com/v1.js" data-kairoflow-init defer><\/script>';
+    document.getElementById('morEmbed').textContent = code;
+  }
+
+  ['input','change'].forEach(function(ev){
+    Object.keys(els).forEach(function(k){ els[k].addEventListener(ev, function(){ render(); }); });
+  });
+  window.addEventListener('kf:theme', function(){ setTimeout(render, 30); });
+  render();
+})();
+</script>
+</body>
+</html>
